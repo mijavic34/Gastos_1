@@ -1,13 +1,13 @@
 import streamlit as st
 
-# Salario neto mensual
-salario = 1800
-
 # Guardamos los gastos en el estado de la sesión
 if "gastos" not in st.session_state:
     st.session_state.gastos = []
 
 st.title("💰 Control de Gastos Mensual")
+
+# Input para ingresar el salario
+salario = st.number_input("Ingrese su salario neto mensual", min_value=0.0, step=0.01)
 
 # Formulario para registrar un gasto
 with st.form(key="gasto_form"):
@@ -26,11 +26,6 @@ with st.form(key="gasto_form"):
             st.success("Gasto registrado correctamente.")
         else:
             st.error("Por favor completa todos los campos correctamente.")
-
-# Botón para reiniciar todos los gastos
-if st.button("🔄 Reiniciar todos los gastos"):
-    st.session_state.gastos = []
-    st.success("Todos los gastos han sido eliminados.")
 
 # Mostrar resumen de gastos
 st.header("📊 Resumen de Gastos")
